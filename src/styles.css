@@ -1,0 +1,2588 @@
+:root {
+  /* Teema – Selkeä (vaalea) */
+  --bg: #F3F6F9;
+  --card: #FFFFFF;
+  --surface: #FFFFFF;
+  --text: #14243A;
+  --muted: #56657A;
+  --line: #DFE6EE;
+  --brand: #001C43;
+  --on-brand: #FFFFFF;
+  --brand-soft: #D6F1FB;
+  --brand-text: #0077A8;
+  --run: #00AEEA;
+  --on-run: #001C43;
+  --run-muted: #0B3358;
+  --run-soft: #E3F5FC;
+  --run-text: #006C99;
+  --btn-text: #001C43;
+  --warn-text: #8F5400;
+  --ok: #1D7A44;
+  --ok-soft: #E1F3E7;
+  --on-ok: #FFFFFF;
+  --warn: #a86300;
+  --warn-soft: #fdf1dc;
+  --bad: #b3261e;
+  --bad-soft: #fbe6e4;
+  --play-bg: #E3F5FC;
+  --play-fg: #001C43;
+  --nav-bg: #FFFFFF;
+  --nav-active: #001C43;
+  --nav-pill: #D6F1FB;
+  --addon-line: #7FB9D6;
+  --addon-bg: #F5FBFE;
+  --toast-bg: #001C43;
+  --toast-fg: #FFFFFF;
+  --hero-bg: #001C43;
+  --hero-text: #FFFFFF;
+  --hero-muted: #B9C7DA;
+  --hero-card: rgb(255 255 255 / 8%);
+  --hero-line: rgb(255 255 255 / 28%);
+  --hero-accent: #5FD3FF;
+  --hero-warn: #F0B24A;
+  --hero-bad: #FF8A80;
+  --hero-bleed: -12px;
+  --hero-pad: 16px;
+  --hero-radius: 22px;
+  --shadow: 0 1px 2px rgb(0 28 67 / 6%);
+  --map-bg: #E4EAF0;
+  --map-street: #FFFFFF;
+  --map-casing: #CFD8E1;
+  --backdrop: rgb(0 28 67 / 40%);
+  color-scheme: light;
+  --radius: 14px;
+  --nav-h: 64px;
+  /* Kellopalkin korkeus (asetetaan sovelluksesta, kun kello käy) */
+  --bar-h: 0px;
+  font-family: Roboto, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Teema – Ilta (tumma): seuraa puhelimen asetusta, ellei käyttäjä ole valinnut toisin */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #001C43;
+    --card: #0A2B55;
+    --surface: #0F335F;
+    --text: #E8F0F8;
+    --muted: #9FB3CB;
+    --line: #1C3E6A;
+    --brand: #00AEEA;
+    --on-brand: #001C43;
+    --brand-soft: #0A2B55;
+    --brand-text: #5FD3FF;
+    --run: #00AEEA;
+    --on-run: #001C43;
+    --run-muted: #0B3358;
+    --run-soft: #0F335F;
+    --run-text: #5FD3FF;
+    --btn-text: #5FD3FF;
+    --warn-text: #f0b24a;
+    --ok: #3DBA74;
+    --ok-soft: #123D32;
+    --on-ok: #001C43;
+    --warn: #f0b24a;
+    --warn-soft: #3a2c12;
+    --bad: #ff7b72;
+    --bad-soft: #3d1c1a;
+    --play-bg: #00AEEA;
+    --play-fg: #001C43;
+    --nav-bg: #00152F;
+    --nav-active: #00AEEA;
+    --nav-pill: #0A2B55;
+    --addon-line: #3A7FB0;
+    --addon-bg: #082447;
+    --toast-bg: #E8F0F8;
+    --toast-fg: #001C43;
+    --hero-bg: transparent;
+    --hero-text: #FFFFFF;
+    --hero-muted: #9FB3CB;
+    --hero-card: #0A2B55;
+    --hero-line: #2A4F80;
+    --hero-accent: #00AEEA;
+    --hero-warn: #f0b24a;
+    --hero-bad: #ff7b72;
+    --hero-bleed: 0px;
+    --hero-pad: 0px;
+    --hero-radius: 0px;
+    --shadow: none;
+    --map-bg: #0A2B55;
+    --map-street: #1C4475;
+    --map-casing: #143760;
+    --backdrop: rgb(0 0 0 / 60%);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #001C43;
+  --card: #0A2B55;
+  --surface: #0F335F;
+  --text: #E8F0F8;
+  --muted: #9FB3CB;
+  --line: #1C3E6A;
+  --brand: #00AEEA;
+  --on-brand: #001C43;
+  --brand-soft: #0A2B55;
+  --brand-text: #5FD3FF;
+  --run: #00AEEA;
+  --on-run: #001C43;
+  --run-muted: #0B3358;
+  --run-soft: #0F335F;
+  --run-text: #5FD3FF;
+  --btn-text: #5FD3FF;
+  --warn-text: #f0b24a;
+  --ok: #3DBA74;
+  --ok-soft: #123D32;
+  --on-ok: #001C43;
+  --warn: #f0b24a;
+  --warn-soft: #3a2c12;
+  --bad: #ff7b72;
+  --bad-soft: #3d1c1a;
+  --play-bg: #00AEEA;
+  --play-fg: #001C43;
+  --nav-bg: #00152F;
+  --nav-active: #00AEEA;
+  --nav-pill: #0A2B55;
+  --addon-line: #3A7FB0;
+  --addon-bg: #082447;
+  --toast-bg: #E8F0F8;
+  --toast-fg: #001C43;
+  --hero-bg: transparent;
+  --hero-text: #FFFFFF;
+  --hero-muted: #9FB3CB;
+  --hero-card: #0A2B55;
+  --hero-line: #2A4F80;
+  --hero-accent: #00AEEA;
+  --hero-warn: #f0b24a;
+  --hero-bad: #ff7b72;
+  --hero-bleed: 0px;
+  --hero-pad: 0px;
+  --hero-radius: 0px;
+  --shadow: none;
+  --map-bg: #0A2B55;
+  --map-street: #1C4475;
+  --map-casing: #143760;
+  --backdrop: rgb(0 0 0 / 60%);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  width: 100%;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 12px calc(var(--nav-h) + var(--bar-h) + 24px + env(safe-area-inset-bottom));
+}
+
+h1,
+h3 {
+  font-family: 'Roboto Slab', Georgia, serif;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 26px;
+  line-height: 1.25;
+  margin: 4px 0 12px;
+}
+
+/* Osioiden otsikot: pieni versaalinen nimiö (mockupin "SEURAAVAKSI") */
+h2 {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 20px 0 8px;
+}
+
+h3 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 13px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spread {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+
+.card.current {
+  outline: 2px solid var(--run);
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-height: 48px;
+  background: var(--brand-soft);
+  color: var(--btn-text);
+  font-weight: 600;
+}
+
+.btn.primary {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.btn.big {
+  width: 100%;
+  font-size: 19px;
+  min-height: 64px;
+}
+
+.btn.danger {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.btn.sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-row > .btn {
+  flex: 1;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.badge.bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.badge.warn {
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+
+.badge.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.badge.run {
+  background: var(--run-soft);
+  color: var(--run-text);
+}
+
+/* Tehtävärivi käynnin aikana */
+.task {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.task-main {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px 12px;
+  min-height: 56px;
+}
+
+/* Kello käy: syaani tausta, tummansininen teksti */
+.task-main.running {
+  background: var(--run);
+  border-color: transparent;
+  color: var(--on-run);
+}
+
+.task-main.running .muted,
+.task-main.running .behind {
+  color: var(--run-muted);
+}
+
+.task-main.done {
+  background: var(--bg);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.task-main.done b {
+  text-decoration: line-through;
+}
+
+.task-check {
+  width: 56px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 24px;
+  color: var(--text);
+}
+
+.task-check.done {
+  background: var(--ok);
+  color: var(--on-ok);
+  border-color: var(--ok);
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.status-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.status-bar .v {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-bar .k {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ahead {
+  color: var(--ok);
+}
+
+.behind {
+  color: var(--bad);
+}
+
+.tight {
+  color: var(--warn);
+}
+
+.banner {
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+
+.banner.info {
+  background: var(--run-soft);
+  color: var(--text);
+  border: 1px solid var(--run);
+}
+
+.timeline-break {
+  padding: 6px 14px 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stop-items {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-top: 1px dashed var(--line);
+}
+
+/* Viikko-näkymä */
+.week-task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  text-align: left;
+}
+
+.dots {
+  display: flex;
+  gap: 4px;
+}
+
+.dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid transparent;
+  color: var(--muted);
+}
+
+.dot.pref {
+  border-color: var(--muted);
+}
+
+.dot.done {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--on-ok);
+}
+
+.dot.off {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+
+.dot.today {
+  box-shadow: 0 0 0 2px var(--run-soft);
+}
+
+.count {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Alanavigaatio */
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--nav-bg);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  z-index: 10;
+}
+
+.nav button {
+  border: none;
+  background: none;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+/* Ikoni ja aktiivisen välilehden "pilleri" */
+.nav button .ic {
+  width: 52px;
+  height: 28px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.nav button .ic svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav button.active {
+  color: var(--nav-active);
+  font-weight: 700;
+}
+
+.nav button.active .ic {
+  background: var(--nav-pill);
+}
+
+/* Alapaneeli */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop);
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet {
+  background: var(--bg);
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow: auto;
+  border-radius: 18px 18px 0 0;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+}
+
+/* Tilastot: päiväjana. Osioiden värit vaihtuvat teeman mukaan. */
+:root {
+  --part-task: #00AEEA;
+  --part-visit: #9ADCF4;
+  --part-travel: #B7C4D3;
+  --part-pause: #001C43;
+  --part-empty: #EEF2F6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --part-task: #00AEEA;
+    --part-visit: #2F6E9C;
+    --part-travel: #4F6C8E;
+    --part-pause: #E8F0F8;
+    --part-empty: #0F335F;
+  }
+}
+:root[data-theme='dark'] {
+  --part-task: #00AEEA;
+  --part-visit: #2F6E9C;
+  --part-travel: #4F6C8E;
+  --part-pause: #E8F0F8;
+  --part-empty: #0F335F;
+}
+
+.part-task { background: var(--part-task); }
+.part-visit { background: var(--part-visit); }
+.part-pause { background: var(--part-pause); }
+.part-travel {
+  background: repeating-linear-gradient(135deg, var(--part-travel) 0 3px, var(--part-empty) 3px 6px);
+}
+
+.tl-hours {
+  position: relative;
+  height: 14px;
+  margin-left: 36px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.tl-hours span {
+  position: absolute;
+  width: 20px;
+  margin-left: -10px;
+  text-align: center;
+}
+
+.tl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+}
+.tl-row.sel .tl-day {
+  font-weight: 700;
+  color: var(--text);
+}
+.tl-day {
+  width: 28px;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.tl-track {
+  flex: 1;
+  position: relative;
+  height: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--part-empty);
+}
+.tl-row.sel .tl-track {
+  outline: 2px solid var(--brand-text);
+  outline-offset: 1px;
+}
+.tl-track span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.tl-off {
+  flex: 1;
+  height: 20px;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 11px;
+}
+
+.tl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+.tl-legend span,
+.part-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.swatch {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.part-bar {
+  display: flex;
+  gap: 2px;
+  height: 24px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 10px 0 6px;
+}
+.part-row {
+  gap: 10px;
+  height: 26px;
+  font-size: 14px;
+}
+.part-row .name { flex: 1; }
+.part-row b { font-variant-numeric: tabular-nums; }
+.part-row .pct {
+  width: 40px;
+  text-align: right;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tip {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  font-size: 14px;
+  line-height: 20px;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 6px 4px;
+  border-top: 1px solid var(--line);
+}
+
+td.num,
+th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 40px;
+}
+
+.chip.on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+details > summary {
+  cursor: pointer;
+  padding: 8px 0;
+  color: var(--muted);
+}
+
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.task-check {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.check-label {
+  font-size: 11px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* Plus-lisätäppä tehtävän alla */
+.addon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 64px);
+  margin: -2px 0 8px 0;
+  padding: 8px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+}
+
+.addon.suggested {
+  border: 1.5px dashed var(--addon-line);
+  background: var(--addon-bg);
+}
+
+.addon b {
+  color: var(--brand-text);
+}
+
+.addon.done {
+  border-style: solid;
+  border-color: transparent;
+  background: var(--ok-soft);
+}
+
+.addon-box {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 8px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.addon.done .addon-box {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--on-ok);
+}
+
+/* Plus viikkonäkymän merkintäkortissa: rivi + oma Poista-nappi */
+.addon.wide {
+  width: 100%;
+  margin: 0 0 12px;
+}
+
+.addon-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.addon-main:disabled {
+  opacity: 1;
+}
+
+/* Viikko | Kuukausi -valitsin */
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--line);
+  border-radius: 12px;
+  padding: 3px;
+  margin-bottom: 12px;
+}
+
+.seg button {
+  border: none;
+  background: none;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.seg button.on {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+/* Kuukausinäkymä */
+.mrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  text-align: left;
+}
+
+.mrow:disabled {
+  opacity: 0.45;
+}
+
+.box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex: none;
+  background: var(--surface);
+}
+
+.box.on {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--on-ok);
+}
+
+.progress {
+  height: 8px;
+  background: var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress > div {
+  height: 100%;
+  background: var(--ok);
+}
+
+/* Palauteviestit */
+.toaster {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--nav-h) + var(--bar-h) + env(safe-area-inset-bottom) + 12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 30;
+  padding: 0 16px;
+}
+
+.toast {
+  max-width: 560px;
+  background: var(--toast-bg);
+  color: var(--toast-fg);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 25%);
+  animation: toast-in 0.18s ease-out;
+  border-left: 5px solid var(--run);
+}
+
+.toast.ok {
+  border-left-color: #3dba74;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Selkeä ▶ / ⏸ -painike tehtävärivillä */
+.task-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.task-main .task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.play {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--play-bg);
+  color: var(--play-fg);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.task-main.running .play {
+  background: var(--on-run);
+  color: var(--run);
+}
+
+.task-main.done .play {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+/* Tänään-näkymän yläosa: vaaleassa teemassa tummansininen palkki pyöristetyin alakulmin */
+.hero {
+  --text: var(--hero-text);
+  --muted: var(--hero-muted);
+  --card: var(--hero-card);
+  --line: var(--hero-line);
+  --shadow: none;
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  margin: var(--hero-bleed) var(--hero-bleed) 12px;
+  padding: calc(var(--hero-pad) + 2px) var(--hero-pad) var(--hero-pad);
+  border-radius: 0 0 var(--hero-radius) var(--hero-radius);
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  color: var(--hero-text);
+}
+
+.hero .card {
+  margin-bottom: 0;
+}
+
+.hero .ahead {
+  color: var(--hero-accent);
+}
+
+.hero .tight {
+  color: var(--hero-warn);
+}
+
+.hero .behind {
+  color: var(--hero-bad);
+}
+
+.hero .btn.ghost {
+  color: var(--hero-accent);
+  border-color: var(--hero-line);
+}
+
+/* Napautettava ehdotusrivi */
+.linkrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.linkrow:last-of-type {
+  border-bottom: none;
+}
+
+.linkrow:disabled {
+  opacity: 0.6;
+}
+
+/* Kuukausityö-ilmoitukset */
+.report-row {
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.report-row:last-child {
+  border-bottom: none;
+}
+
+/* Yhteenvedon luku, joka vie toiseen näkymään */
+.stat-link {
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  text-align: inherit;
+}
+
+/* Kuittauslista (paperin muoto) */
+.kt {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.kt th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 6px;
+  border-top: none;
+  border-bottom: 1px solid var(--line);
+  vertical-align: bottom;
+}
+
+.kt td {
+  font-size: 17px;
+  padding: 8px 6px;
+  border-top: 1px solid var(--line);
+}
+
+.kt td .mk {
+  display: inline-block;
+  width: 14px;
+  color: var(--brand-text);
+  font-weight: 700;
+}
+
+.kt td.planned {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.kt tr.new-week td {
+  border-top: 2px solid var(--muted);
+}
+
+.kt thead th {
+  position: sticky;
+  top: -16px;
+  background: var(--bg);
+}
+
+.legend {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.legend b {
+  color: var(--brand-text);
+}
+
+/* Käyttötilasto */
+.usage-group + .usage-group {
+  margin-top: 12px;
+}
+
+.usage-head {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-bottom: 4px;
+}
+
+.usage-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.usage-row.unused {
+  color: var(--muted);
+}
+
+.usage-last {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.usage-n {
+  min-width: 2.2em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kuukausinäkymän kohdetaulukko */
+.mgrid {
+  display: grid;
+  grid-template-columns: 1fr repeat(var(--mcols, 3), 44px);
+  align-items: center;
+  gap: 2px;
+}
+
+.mgrid-head {
+  padding-bottom: 6px;
+}
+
+.mcol-label {
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.mgrid-row {
+  width: 100%;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.msite-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 16px;
+  min-width: 0;
+}
+
+.msite-name .chev {
+  width: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.msite.open .mgrid-row {
+  color: var(--brand-text);
+}
+
+.msite .mrow {
+  padding-left: 18px;
+}
+
+.mcell {
+  justify-self: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.mcell.todo {
+  border: 2px solid var(--line);
+}
+
+.mcell.done {
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.mcell.mini {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.mcell.reported {
+  background: var(--ok-soft);
+  font-size: 14px;
+}
+
+.mcell.report-pending {
+  background: var(--warn-soft);
+  border: 2px solid var(--warn-text);
+  font-size: 13px;
+}
+
+.msite-report {
+  padding-left: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.msite-report .report-row {
+  border-bottom: none;
+}
+
+/* "Jos aikaa jää" suljettuna */
+details.suggestions > summary {
+  padding: 2px 0;
+  font-weight: 600;
+}
+
+details.suggestions[open] > summary {
+  margin-bottom: 6px;
+}
+
+/* Tilauslista */
+.order-add {
+  margin: 12px 0;
+}
+
+.order-add label:first-child {
+  margin-top: 0;
+}
+
+.order-group {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.order-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 4px;
+}
+
+.order-row .btn.sm {
+  padding: 2px 10px;
+  min-height: 0;
+}
+
+.order-preview pre {
+  white-space: pre-wrap;
+  font: inherit;
+  font-size: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 0;
+}
+
+.linklike {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--brand-text);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.mrow-card {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--line);
+}
+
+/* Suljettava ilmoitus (✕ oikeassa yläkulmassa) */
+.banner.closable {
+  position: relative;
+  padding-right: 44px;
+}
+
+.banner-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+/* Tänään: iso kartta taustalla, päivän suunnitelma paneelina sen päällä */
+.today-map {
+  position: relative;
+  margin: -12px -12px 0;
+}
+.route-map-wrap {
+  position: sticky;
+  top: 0;
+  height: calc(100dvh - var(--nav-h) - var(--bar-h) - env(safe-area-inset-bottom));
+  min-height: 420px;
+}
+.route-map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--map-bg);
+}
+.route-map svg {
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.route-title-chip {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 6px rgb(0 28 67 / 12%);
+}
+.route-title-chip {
+  color: var(--text);
+  max-width: calc(100% - 92px);
+}
+.route-title-chip .route-title-text {
+  font-family: inherit;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chip-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--text);
+}
+.chip-dot.now {
+  border-color: var(--run);
+  background: var(--run);
+}
+.route-title-text {
+  font-family: 'Roboto Slab', Georgia, serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+}
+.map-zoom {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 6px rgb(0 28 67 / 12%);
+  overflow: hidden;
+}
+.map-zoom button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.map-zoom button + button {
+  border-top: 1px solid var(--line);
+}
+.map-home {
+  position: absolute;
+  right: 12px;
+  bottom: calc(var(--peek) + 14px);
+  height: 40px;
+  padding: 0 14px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 2px 6px rgb(0 28 67 / 12%);
+  font-size: 13px;
+  font-weight: 700;
+}
+.today-sheet {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * var(--peek));
+  padding: 6px 12px 16px;
+  background: var(--bg);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -6px 18px rgb(0 28 67 / 18%);
+  /* Paneeli voi peittää koko kartan, vaikka suunnitelma olisi lyhyt */
+  min-height: calc(100dvh - var(--nav-h) - var(--bar-h) - env(safe-area-inset-bottom));
+  --hero-bleed: 0px;
+  --hero-radius: 18px;
+}
+.today-sheet .hero {
+  border-radius: var(--hero-radius);
+}
+.route-handle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 28px;
+  padding: 2px 0 6px;
+  border: 0;
+  background: none;
+}
+.route-grip {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+}
+/* 3D-kartta */
+/* Tarkempi valitsin kuin MapLibren oma .maplibregl-map { position: relative } */
+.route-map .map3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.map-zoom .map-mode {
+  font-size: 13px;
+  font-weight: 700;
+}
+.map-attrib {
+  position: absolute;
+  left: 8px;
+  bottom: calc(var(--peek) + 4px);
+  font-size: 9px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.map3d-stop {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2.5px solid var(--card);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 35%);
+}
+.map3d-stop.done {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.map3d-stop.now {
+  background: var(--run);
+  color: var(--on-run);
+  box-shadow: 0 0 0 7px rgb(0 174 234 / 30%), 0 2px 5px rgb(0 0 0 / 35%);
+}
+.map3d-stop.next {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--text);
+}
+.map3d-other {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  background: var(--card);
+  opacity: 0.8;
+}
+.map3d-other.week {
+  width: 14px;
+  height: 14px;
+  opacity: 1;
+}
+.map-label {
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--muted);
+  stroke: var(--map-bg);
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+.map-dot.now .map-halo {
+  fill: var(--run);
+  fill-opacity: 0.25;
+  stroke: none;
+}
+.map-casing,
+.map-street,
+.map-route {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.map-casing {
+  stroke: var(--map-casing);
+  stroke-width: 11;
+}
+.map-street {
+  stroke: var(--map-street);
+  stroke-width: 8;
+}
+.map-route {
+  stroke-width: 4.5;
+}
+.map-route.done {
+  stroke: var(--brand);
+}
+.map-route.next {
+  stroke: var(--run);
+  stroke-dasharray: 7 6;
+}
+.map-other {
+  fill: var(--card);
+  stroke: var(--muted);
+  stroke-width: 2;
+  opacity: 0.7;
+}
+.map-other.week {
+  opacity: 1;
+}
+.map-dot circle {
+  stroke-width: 2;
+}
+.map-dot text {
+  font-size: 13px;
+  font-weight: 700;
+}
+.map-dot.done circle {
+  fill: var(--brand);
+  stroke: var(--card);
+}
+.map-dot.done text {
+  fill: var(--on-brand);
+}
+.map-dot.now circle {
+  fill: var(--run);
+  stroke: var(--card);
+}
+.map-dot.now text {
+  fill: var(--on-run);
+}
+.map-dot.next circle {
+  fill: var(--card);
+  stroke: var(--text);
+}
+.map-dot.next text {
+  fill: var(--text);
+}
+/* Pysyvä kellopalkki alanavigaation yläpuolella */
+.timerbar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 16px), 624px);
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 6px);
+  height: 52px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+.timerbar-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 6px;
+  border-radius: 14px;
+  background: var(--run);
+  color: var(--on-run);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 30%);
+}
+.timerbar-pause {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--on-run);
+  color: var(--run);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.timerbar-open {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.timerbar-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.timerbar-text b,
+.timerbar-text span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.timerbar-text b {
+  font-size: 14px;
+  line-height: 18px;
+}
+.timerbar-text span {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--run-muted);
+}
+.timerbar-time {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.timerbar-done {
+  flex: none;
+  width: 52px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 30%);
+}
+
+/* Ajastinpaneeli (työrivin napautus) */
+.timer-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timer-big {
+  font-size: 64px;
+  line-height: 1.1;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+
+.timer-start {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;
+  margin: 4px 0;
+}
+
+.timer-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 14px;
+  color: var(--muted);
+}
+
+.timer-round {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+}
+
+.timer-round:disabled {
+  opacity: 0.35;
+}
+
+.timer-main {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: none;
+  background: var(--run);
+  color: var(--on-run);
+  display: grid;
+  place-items: center;
+}
+
+.timer-linked {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.btn.timer-done {
+  width: 100%;
+  background: var(--ok);
+  color: var(--on-ok);
+}
+
+.btn.timer-delete {
+  width: 100%;
+  color: var(--bad);
+}
+
+/* Käynnissä olevan työn alla: "Aloitettu 12:05 · muokkaa" */
+.task-edit {
+  display: block;
+  width: calc(100% - 64px);
+  margin: -4px 0 8px;
+  padding: 8px 12px;
+  min-height: 40px;
+  text-align: left;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.task-edit-link {
+  color: var(--brand-text);
+  font-weight: 600;
+}
+
+/* Päivän yhteenveto (Lopeta päivä) */
+.day-summary .ds-title {
+  margin: 2px 0 12px;
+  font-size: 24px;
+}
+.day-summary h3 {
+  margin: 16px 0 8px;
+}
+.ds-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.ds-track {
+  position: relative;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--part-empty);
+}
+.ds-track span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.ds-track span:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.ds-track .ds-over {
+  right: -3px;
+  top: -4px;
+  bottom: -4px;
+  border: 2px solid var(--warn);
+  border-left-style: dashed;
+  border-radius: 0 8px 8px 0;
+}
+.ds-hours {
+  position: relative;
+  height: 16px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.ds-hours span {
+  position: absolute;
+  width: 20px;
+  margin-left: -10px;
+  text-align: center;
+}
+.ds-parts {
+  margin: 4px 0 0;
+}
+.ds-site {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.ds-site:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.ds-site-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ds-delta {
+  font-weight: 700;
+}
+.ds-delta.up {
+  color: var(--bad);
+}
+.ds-delta.down {
+  color: var(--ok);
+}
+.day-summary .btn.big {
+  margin-top: 16px;
+}
+
+/* Aikaikkunallinen kohde (esim. Kulmakauppa) korostetaan suunnitelmassa */
+.card.has-window {
+  border-left: 4px solid var(--bad);
+}
+.window-badge {
+  font-weight: 600;
+}
+
+/* Asetusten alasivun takaisin-nappi */
+.back-btn {
+  margin: 0 0 4px;
+}
+
+/* Tänään: Aloita työpäivä -napin alla aloitusaika kellonaikana */
+.day-start-at {
+  margin-top: 10px;
+}
+.day-start-at label {
+  margin: 0;
+}
+.day-start-at input {
+  width: auto;
+  flex: none;
+}
+
+/* Kohteet: tiivis lista ja avattu kohde */
+.site-list {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.site-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 0;
+  border: none;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+
+.site-row:first-child {
+  border-top: none;
+}
+
+.site-name {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-head {
+  margin-bottom: 4px;
+}
+
+.site-head .back-btn {
+  margin: 0;
+}
+
+.site-notes {
+  margin: -6px 0 12px;
+}
+
+.site-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.site-stats > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.site-stats b {
+  font-size: 17px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-stats span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.visit-days {
+  display: flex;
+  gap: 3px;
+}
+
+.site-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.site-tag {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border-radius: 9px;
+  background: var(--run-soft);
+  color: var(--run-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.site-load {
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visit-days span {
+  width: 19px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.visit-days span.on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.site-stats .visit-days span {
+  flex: 1;
+  width: auto;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.site-stats .visit-days span.on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.site-tasks {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.site-tasks .week-task:first-child {
+  border-top: none;
+}
+
+.week-task.site-addon {
+  margin: 0 0 10px 16px;
+  width: calc(100% - 16px);
+  padding: 8px 12px;
+  border: 1.5px dashed var(--addon-line);
+  border-radius: 10px;
+  background: var(--addon-bg);
+  font-size: 14px;
+}
+
+/* Tilastot: välilehdet Päivät · Työajat · Historia */
+.seg.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Työajat: vaihteluvälit (nopein–hitain), mediaani pisteenä ja keskiarvo viivana */
+:root {
+  --range: var(--part-visit);
+  --hist-ok: color-mix(in srgb, var(--run) 16%, var(--card));
+}
+
+.chips-scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 10px;
+}
+.chips-scroll .chip {
+  flex: none;
+}
+
+.type-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.type-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  box-shadow: var(--shadow);
+}
+.type-card.on {
+  border-color: var(--run);
+}
+.big-num {
+  font-size: 24px;
+  line-height: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.strip {
+  position: relative;
+  display: block;
+  height: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.strip-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--run);
+  opacity: 0.6;
+}
+.strip-med {
+  position: absolute;
+  top: 0;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+}
+.strip-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.rrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+button.rrow {
+  min-height: 34px;
+}
+.rrow.raxis {
+  min-height: 16px;
+  font-size: 11px;
+}
+.rname {
+  flex: none;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rval {
+  flex: none;
+  width: 52px;
+  text-align: right;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.rtrack {
+  position: relative;
+  flex: 1;
+  align-self: stretch;
+  min-height: 16px;
+}
+.rgrid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+.rtick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+.rbar {
+  position: absolute;
+  top: 50%;
+  height: 8px;
+  min-width: 2px;
+  margin-top: -4px;
+  border-radius: 4px;
+  background: var(--range);
+}
+.rmed {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--run);
+  box-shadow: 0 0 0 2px var(--card);
+}
+.rmean {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 16px;
+  margin: -8px 0 0 -1px;
+  border-radius: 1px;
+  background: var(--text);
+}
+.rlegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+.rlegend > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rbar-sw {
+  width: 22px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--range);
+}
+.rmed-sw {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--run);
+}
+.rmed-sw.line,
+.rmean-sw {
+  width: 2px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--text);
+}
+.est-sw {
+  width: 0;
+  height: 14px;
+  border-left: 2px dashed var(--warn);
+}
+
+/* Yhden työn kortti */
+.task-detail h3 {
+  margin: 0;
+}
+.detail-h {
+  margin: 16px 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--card);
+  text-align: center;
+  font-size: 11px;
+}
+.stat-tile b {
+  font-size: 18px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.dist {
+  position: relative;
+  height: 62px;
+}
+.dist-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--run);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.dist-med {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+}
+.dist-est {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed var(--warn);
+}
+.dist-axis {
+  position: relative;
+  height: 14px;
+  font-size: 11px;
+}
+.dist-axis span {
+  position: absolute;
+}
+.runline {
+  display: block;
+}
+.rl-grid {
+  stroke: var(--line);
+}
+.rl-est {
+  stroke: var(--warn);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.rl-line {
+  fill: none;
+  stroke: var(--run);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.rl-dot {
+  fill: var(--run);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.rl-text {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.rl-val {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+/* Suljetut pitkät listat */
+details.fold {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 0 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+details.fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 0;
+  color: var(--text);
+  list-style: none;
+}
+details.fold > summary::-webkit-details-marker {
+  display: none;
+}
+details.fold > summary .muted {
+  display: block;
+}
+details.fold[open] {
+  padding-bottom: 10px;
+}
+.fold-open {
+  font-size: 13px;
+  color: var(--brand-text);
+}
+details.fold[open] .fold-open {
+  font-size: 0;
+}
+details.fold[open] .fold-open::after {
+  content: 'Piilota';
+  font-size: 13px;
+}
+
+/* Historia: kohde × työtyyppi -ruudukko */
+.count-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.count-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.count-tile b {
+  font-size: 22px;
+}
+.late-text {
+  color: var(--bad);
+}
+.soon-text {
+  color: var(--warn);
+}
+.hgrid {
+  display: grid;
+  gap: 4px 3px;
+  align-items: center;
+}
+.hhead {
+  font-size: 10px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.hname {
+  font-size: 12px;
+  line-height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hcell {
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.hcell.ok {
+  background: var(--hist-ok);
+}
+.hcell.soon {
+  box-shadow: inset 0 0 0 2px var(--warn);
+  color: var(--warn-text);
+  font-weight: 700;
+}
+.hcell.late {
+  background: var(--bad);
+  color: var(--card);
+  font-weight: 700;
+}
+.hcell.off {
+  color: var(--muted);
+}
+.hcell.none span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.hsw {
+  flex: none;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+.hsw.ok {
+  background: var(--hist-ok);
+}
+.hsw.soon {
+  box-shadow: inset 0 0 0 2px var(--warn);
+}
+.hsw.late {
+  background: var(--bad);
+}
+.attn-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.attn-row:first-child {
+  border-top: 0;
+}
+.attn-more {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--brand-text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+}
