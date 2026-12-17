@@ -125,6 +125,17 @@ export const SITE_COORDS: Record<string, [number, number]> = {
   'Kalevan kulmakauppa (toimisto)': [61.501800, 23.798126],
 };
 
+/**
+ * Sorvarinkatu (ratikkalinja) pohjoisesta etelään: Roope tulee töihin ja lähtee kotiin tätä katua pitkin,
+ * ratikalla tai kävellen. Päivän reitti alkaa tai päättyy mahdollisimman lähellä sitä.
+ */
+export const COMMUTE_LINE: [number, number][] = [
+  [61.5018, 23.7981],
+  [61.4996, 23.7965],
+  [61.4963, 23.7958],
+  [61.4950, 23.7925],
+];
+
 /** Kohteet, joiden kerhohuoneessa lounas syödään (mikro). */
 export const LUNCH_SITE_NAMES = ['Kisällinkatu 9', 'Valssikatu 7 C-D'];
 

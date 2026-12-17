@@ -146,7 +146,7 @@ export function SitesView({ snap }: { snap: Snapshot }) {
           {sorting ? 'Valmis' : 'Järjestä'}
         </button>
       </div>
-      {sorting && <p className="muted small">Järjestys = tavallinen kiertojärjestys.</p>}
+      {sorting && <p className="muted small">Listan järjestys. Päivän reitti järjestetään kävelymatkan mukaan; tämä ratkaisee vain tasatilanteet.</p>}
       <div className="card site-list">
         {snap.sites.map((s, idx) => {
           const load = loads.get(s.id)!;

@@ -3,7 +3,7 @@ import { MIN, addDays, atTime, parseISODate, toISODate, weekDates, weekday } fro
 import { buildContext, datesBetween, type EffectiveStatus, type Snapshot } from './context';
 import { buildEstimator, type Estimator, median, segmentsMinutes } from './estimates';
 import { isAllowedOn, taskStatus, type TaskStatus } from './obligations';
-import { walkMeters } from './geo';
+import { commuteMeters, walkMeters } from './geo';
 import { type LearnedOrder, NO_LEARNED_ORDER, learnOrder } from './order';
 
 export type Reason =
@@ -392,9 +392,12 @@ export function planDay(snap: Snapshot, date: string, now: number): DayPlan {
   const availableMin = Math.max(0, (dayEnd - cursorStart) / MIN - pendingBreakMin);
 
   // Opittu työjärjestys saman viikonpäivän aiemmista käynneistä (alkaneena päivänä vain samasta kohteesta alkaneet)
-  const learned = learnOrder(snap, date, snap.visits.filter((v) => v.date === date).sort((a, b) => a.start - b.start)[0]?.siteId ?? null);
+  const dayFirstSite = snap.visits.filter((v) => v.date === date).sort((a, b) => a.start - b.start)[0]?.siteId ?? null;
+  const learned = learnOrder(snap, date, dayFirstSite);
+  // Sama kohdejoukko järjestetään vain kerran (suunnittelu kokeilee monta työyhdistelmää)
+  const routeCache = new Map<string, number[]>();
   const evaluate = (items: PlanItem[]) => {
-    const stops = route(items, siteById, est, startSite, currentVisit?.siteId ?? null, date, learned);
+    const stops = route(items, siteById, est, startSite, currentVisit?.siteId ?? null, date, learned, dayFirstSite, routeCache);
     const work = stops.reduce((s, st) => s + st.travelMin + st.overheadMin + st.items.reduce((a, i) => a + i.estimateMin, 0), 0);
     return { stops, work };
   };
@@ -583,7 +586,7 @@ export function planDay(snap: Snapshot, date: string, now: number): DayPlan {
     let lunchBreak: PlanBreak | undefined;
     if (lunchSites.length && pendingBreaks.length === 1 && !onPauseNow && routed.some((st) => st.siteId !== null)) {
       const target = Math.max(pendingBreaks[0].at, cursorStart);
-      routed = placeLunch(routed, lunchSites, target, startSite, cursorStart, est, (id) => siteById.get(id)?.reportAs ?? id);
+      routed = placeLunch(routed, lunchSites, target, startSite, cursorStart, est, siteById);
       if (routed.some((st) => st.lunch)) lunchBreak = pendingBreaks[0];
     }
 
@@ -757,14 +760,27 @@ const ROUNDS_LAST_WEEKDAY = 2;
 /** Viikonpäivä (ti), jona Aamu-kohteiden pesulat ovat päivän päätyö (ei "Etuajassa") */
 const MAIN_WORK_WEEKDAY = 2;
 
-/** Opitun järjestyksen paino reitissä (min): täysin varma "tämä kohde on aina ennen" */
-const LEARNED_ORDER_WEIGHT = 12;
+/**
+ * Opitun järjestyksen paino reitissä (m) yhteensä, kaikki kohdeparit yhdessä: täysin vastoin opittua
+ * kulkeva reitti maksaa tämän verran. Pieni, jotta opittu tapa ratkaisee vain lähes yhtä pitkien
+ * reittien välillä eikä pakota poukkoilemaan (enintään näin paljon lisäkävelyä tavan vuoksi).
+ */
+const LEARNED_ORDER_TOTAL_M = 100;
+/** Kohdelistan tavallinen kiertojärjestys ratkaisee vain tasatilanteet (m listapykälää kohden) */
+const HABIT_M = 0.1;
+/** Näin monta pysähdystä järjestetään tarkasti (2^n tilaa); enemmän ei käytännössä ole */
+const MAX_EXACT_UNITS = 13;
 
 /**
  * Kävelymatkan paino reitissä (min / 100 m): lähin kohde ensin, kun siirtymäarviot ovat samat
  * (esim. oletussiirtymä 5 min joka kohteeseen). Lastupolulta Valssikatu 7 (70 m) ennen Valssikatu 2:ta (310 m).
  */
 const DISTANCE_WEIGHT_PER_100M = 2;
+/**
+ * Lounaan vuoksi tehdyn kiertotien hinta (min / 100 m lisäkävelyä): 300 m sivuun reitiltä vain,
+ * jos lounas osuisi muuten puoli tuntia kauemmas tavallisesta ajasta.
+ */
+const LUNCH_DETOUR_PER_100M = 10;
 /** Jos kohteen sijaintia ei tiedetä, matkaksi oletetaan tavallinen naapurikortteli */
 const UNKNOWN_DISTANCE_M = 400;
 
@@ -783,7 +799,8 @@ function sameDate(ms: number, date: string): boolean {
  * Valitse lounaspaikka: olemassa oleva lounaspaikan käynti oikealle kohdalle päivää
  * tai pelkkä lounaskäynti lähimpään lounaspaikkaan. Lounas pidetään lounaspaikkaan saavuttaessa
  * tai, jos se osuu lähemmäs tavallista ajankohtaa, kohteen töiden jälkeen ennen lähtöä.
- * Kustannus = saapumisen etäisyys tavoiteajasta + kaksinkertainen lisäsiirtymä (+ pieni lisä pelkälle lounaskäynnille).
+ * Kustannus = saapumisen etäisyys tavoiteajasta + kaksinkertainen lisäsiirtymä + lisäkävely (LUNCH_DETOUR_PER_100M)
+ * (+ pieni lisä pelkälle lounaskäynnille).
  */
 function placeLunch(
   routed: PlanStop[],
@@ -792,8 +809,9 @@ function placeLunch(
   startSite: string | null,
   cursorStart: number,
   est: Estimator,
-  addressOf: (siteId: string) => string,
+  siteById: Map<string, Site>,
 ): PlanStop[] {
+  const addressOf = (siteId: string) => siteById.get(siteId)?.reportAs ?? siteId;
   const lunchIds = new Set(lunchSites.map((x) => x.id));
   // Käynnissä oleva ja aikaikkunalliset käynnit pysyvät alussa paikallaan
   let minPos = 0;
@@ -809,6 +827,17 @@ function placeLunch(
       return { ...st, travelMin: st.isCurrent || st.siteId === null ? 0 : est.travel(prev, st.siteId) };
     });
   const travelSum = (order: PlanStop[]) => order.reduce((a, x) => a + x.travelMin, 0);
+  /** Reitin kävelymatka (m): lounaan vuoksi ei poukkoilla, vaan lounas joustaa ajassa */
+  const meters = (order: PlanStop[]) => {
+    let m = 0;
+    let prev = startSite;
+    for (const st of order) {
+      if (st.siteId === null) continue;
+      if (prev !== null) m += walkMeters(siteById.get(prev), siteById.get(st.siteId)) ?? UNKNOWN_DISTANCE_M;
+      prev = st.siteId;
+    }
+    return m;
+  };
   /** Tauon alku annetussa järjestyksessä: lounaspaikkaan saavuttaessa tai (after) sen töiden jälkeen */
   const lunchAt = (order: PlanStop[], idx: number, after: boolean) => {
     let cursor = cursorStart;
@@ -822,12 +851,14 @@ function placeLunch(
     return cursor;
   };
   const baseTravel = travelSum(withTravel(routed));
+  const baseMeters = meters(routed);
   let best: { order: PlanStop[]; cost: number } | undefined;
   const consider = (order: PlanStop[], idx: number, extra: number) => {
     const t = withTravel(order);
     // Töiden jälkeen vain, jos kohteessa on töitä (pelkällä lounaskäynnillä sama asia)
     for (const after of order[idx].items.length ? [false, true] : [false]) {
-      const cost = Math.abs(lunchAt(t, idx, after) - target) / MIN + 2 * (travelSum(t) - baseTravel) + extra;
+      const detour = Math.max(0, meters(order) - baseMeters);
+      const cost = Math.abs(lunchAt(t, idx, after) - target) / MIN + 2 * (travelSum(t) - baseTravel) + (detour / 100) * LUNCH_DETOUR_PER_100M + extra;
       if (!best || cost < best.cost) best = { order: t.map((x, i) => (i === idx ? { ...x, lunch: true, lunchAfter: after || undefined } : x)), cost };
     }
   };
@@ -874,7 +905,10 @@ function itemWindow(i: PlanItem, date: string): { start: number; end: number } |
   return w ? { start: atTime(date, w.start), end: atTime(date, w.end) } : undefined;
 }
 
-/** Ryhmittele kohteittain ja järjestä lähin naapuri -periaatteella (siirtymäarvio + kävelymatka). */
+/**
+ * Ryhmittele kohteittain ja järjestä: käynnissä oleva ja aikaikkunalliset ensin, sitten rästikohteet ja loput
+ * lyhimmällä kävelyreitillä (shortestRoute).
+ */
 function route(
   items: PlanItem[],
   siteById: Map<string, Site>,
@@ -883,6 +917,8 @@ function route(
   currentSite: string | null,
   date: string,
   learned: LearnedOrder = NO_LEARNED_ORDER,
+  dayFirstSite: string | null = null,
+  cache?: Map<string, number[]>,
 ): PlanStop[] {
   const groups = new Map<string | null, PlanItem[]>();
   for (const i of items) {
@@ -894,6 +930,8 @@ function route(
   const remaining = new Set(groups.keys());
   const stops: PlanStop[] = [];
   let prev = startSite;
+  /** Päivän ensimmäinen kohde: tehty käynti tai suunnitelman ensimmäinen */
+  let firstSite = dayFirstSite;
 
   const pushStop = (siteId: string | null) => {
     const its = groups.get(siteId)!;
@@ -919,6 +957,7 @@ function route(
     });
     remaining.delete(siteId);
     if (siteId !== null) prev = siteId;
+    firstSite ??= siteId;
   };
 
   // Saman osoitteen talot (esim. Valssikatu 7 A-B ja C-D) peräkkäin: tavallisessa järjestyksessä, lounaspaikka viimeisenä
@@ -942,36 +981,141 @@ function route(
     .filter((r) => r !== null && windowStart(r) < Infinity)
     .sort((a, b) => windowStart(a) - windowStart(b))
     .forEach((r) => pushStop(r));
-  // Rästit (esim. maanantailta jäänyt aula) päivän alkuun: rästikohteet ensin, niiden kesken lähin naapuri
-  const hasOverdue = (id: string | null) => (groups.get(id) ?? []).some((i) => i.reason === 'overdue');
-  while ([...remaining].some((r) => r !== null)) {
-    let best: string | null = null;
-    let bestCost = Infinity;
-    const overdueFirst = [...remaining].some((r) => r !== null && hasOverdue(r));
-    for (const r of remaining) {
-      if (r === null) continue;
-      if (overdueFirst && !hasOverdue(r)) continue;
-      // Siirtymäaika + pieni paino tavalliselle kiertojärjestykselle (jatka eteenpäin)
-      const diff = prev === null ? order(r) : order(r) - order(prev);
-      // Opittu työjärjestys: lisähinta, jos jokin jäljellä olevista kohteista on yleensä ollut ennen tätä
-      let learnedCost = 0;
-      for (const o of remaining) if (o !== null && o !== r) learnedCost += learned.before(o, r) * LEARNED_ORDER_WEIGHT;
-      // Kävelymatka: lähimmät ensin, vähiten siirtymiä
-      const meters = prev === null ? 0 : walkMeters(siteById.get(prev), siteById.get(r)) ?? UNKNOWN_DISTANCE_M;
-      const distanceCost = (meters / 100) * DISTANCE_WEIGHT_PER_100M;
-      // Rästikierros päivän alussa on poikkeus tavalliseen kiertoon: vain matka ratkaisee
-      // (tavallinen kiertojärjestys ja opittu järjestys eivät saa viedä kauemmas, esim. Lastupolulta Valssikatu 2:een ennen viereistä Valssikatu 7:ää)
-      const habitCost = overdueFirst ? 0 : (diff >= 0 ? diff : diff + 50) * 0.3 + learnedCost;
-      const cost = est.travel(prev, r) + distanceCost + habitCost;
-      if (cost < bestCost) {
-        bestCost = cost;
-        best = r;
-      }
+  // Loput kohteet: lyhin kävelyreitti (ei lähin naapuri kerrallaan, joka voi jättää viereisen kohteen
+  // myöhemmäksi ja poukkoilla). Saman osoitteen talot ovat yksi pysähdys. Rästikohteet (esim. maanantailta
+  // jäänyt aula) ovat päivän alussa, mutta niidenkin järjestys valitaan koko reitin mukaan.
+  const units: string[][] = [];
+  for (const r of [...remaining].filter((x): x is string => x !== null).sort((a, b) => order(a) - order(b) || a.localeCompare(b))) {
+    if (units.some((u) => u.includes(r))) continue;
+    units.push(groupOf(r));
+  }
+  if (units.length) {
+    const hasOverdue = (id: string) => (groups.get(id) ?? []).some((i) => i.reason === 'overdue');
+    const key = `${prev}|${firstSite}|${units.map((u) => u.join(',') + (u.some(hasOverdue) ? '!' : '')).join(';')}`;
+    let best = cache?.get(key);
+    if (!best) {
+      best = shortestRoute(units, units.map((u) => u.some(hasOverdue)), siteById, prev, firstSite, learned);
+      cache?.set(key, best);
     }
-    if (best !== null) pushGroup(best);
-    else pushStop(best);
+    // Saman osoitteen talot siinä järjestyksessä, joka on matkan varrella (lounaspaikka pysyy viimeisenä)
+    const walk = (a: string, b: string) => walkMeters(siteById.get(a), siteById.get(b)) ?? UNKNOWN_DISTANCE_M;
+    best.forEach((k, idx) => {
+      let u = units[k];
+      const next = idx + 1 < best!.length ? units[best![idx + 1]][0] : null;
+      if (u.length > 1 && !u.some((id) => siteById.get(id)?.lunchSpot)) {
+        const legs = (x: string[]) => (prev !== null ? walk(prev, x[0]) : 0) + (next !== null ? walk(x[x.length - 1], next) : 0);
+        const rev = [...u].reverse();
+        if (legs(rev) < legs(u)) u = rev;
+      }
+      for (const id of u) pushStop(id);
+    });
   }
   if (remaining.has(null)) pushStop(null);
   return stops;
 }
 
+/**
+ * Lyhin kävelyreitti pysähdysten (saman osoitteen talot yhtenä) läpi, tarkasti (dynaaminen ohjelmointi).
+ * Hinta metreinä:
+ * - kävelymatka edellisestä kohteesta (prev) ja pysähdysten välillä
+ * - työmatka: päivä alkaa tai päättyy lähellä Sorvarinkatua (COMMUTE_LINE). Lyhyempi päistä lasketaan,
+ *   joten reitti on A→B (kaukaa kohti katua tai kadulta poispäin) eikä poukkoile. Kun päivä on jo alkanut
+ *   kadun läheltä, loppupää on vapaa.
+ * - opittu järjestys ja kohdelistan järjestys vain pieninä lisinä (tasatilanteet)
+ * Rästipysähdykset ovat reitin alussa. Palauttaa pysähdysten indeksit reittijärjestyksessä.
+ */
+export function shortestRoute(
+  units: string[][],
+  overdue: boolean[],
+  siteById: Map<string, Site>,
+  prev: string | null,
+  dayFirst: string | null,
+  learned: LearnedOrder = NO_LEARNED_ORDER,
+): number[] {
+  const n = units.length;
+  const ord = units.map((u) => siteById.get(u[0])?.order ?? 999);
+  if (n > MAX_EXACT_UNITS) return units.map((_, k) => k).sort((a, b) => Number(overdue[b]) - Number(overdue[a]) || ord[a] - ord[b]);
+  const first = (k: number) => units[k][0];
+  const last = (k: number) => units[k][units[k].length - 1];
+  const walk = (a: string, b: string) => walkMeters(siteById.get(a), siteById.get(b)) ?? UNKNOWN_DISTANCE_M;
+  const commute = (id: string | null) => (id === null ? undefined : commuteMeters(siteById.get(id)));
+  const dist = units.map((_, i) => units.map((_, j) => (i === j ? 0 : walk(last(i), first(j)))));
+  // pen[o][r]: o on yleensä ollut ennen r:ää, joten r ennen o:ta maksaa. Paino jaetaan kaikkien kohdeparien kesken.
+  const siteCount = units.reduce((a, u) => a + u.length, 0);
+  const pairs = (siteCount * (siteCount - 1)) / 2 - units.reduce((a, u) => a + (u.length * (u.length - 1)) / 2, 0);
+  const pairM = pairs > 0 ? LEARNED_ORDER_TOTAL_M / pairs : 0;
+  const pen = units.map((uo, o) =>
+    units.map((ur, r) => (o === r || learned.days === 0 ? 0 : uo.reduce((s, a) => s + ur.reduce((t, b) => t + learned.before(a, b), 0), 0) * pairM)),
+  );
+  const habit = (fromOrd: number | null, r: number) => {
+    if (fromOrd === null) return ord[r] * HABIT_M;
+    const diff = ord[r] - fromOrd;
+    return (diff >= 0 ? diff : diff + 50) * HABIT_M;
+  };
+  const overdueMask = overdue.reduce((m, o, k) => (o ? m | (1 << k) : m), 0);
+  const allowed = (S: number, r: number) => overdue[r] || (S & overdueMask) === overdueMask;
+  const learnedStep = (S: number, r: number) => {
+    let p = 0;
+    for (let o = 0; o < n; o++) if (o !== r && !(S & (1 << o))) p += pen[o][r];
+    return p;
+  };
+  const prevOrd = prev !== null ? siteById.get(prev)?.order ?? 999 : null;
+  const full = (1 << n) - 1;
+
+  const solve = (init: (j: number) => number, end: (i: number) => number) => {
+    const cost = new Float64Array((full + 1) * n).fill(Infinity);
+    const from = new Int8Array((full + 1) * n).fill(-1);
+    for (let j = 0; j < n; j++) {
+      if (!allowed(0, j)) continue;
+      cost[(1 << j) * n + j] = init(j) + learnedStep(0, j) + habit(prevOrd, j);
+    }
+    for (let S = 1; S <= full; S++) {
+      for (let i = 0; i < n; i++) {
+        const c = cost[S * n + i];
+        if (c === Infinity) continue;
+        for (let r = 0; r < n; r++) {
+          if (S & (1 << r) || !allowed(S, r)) continue;
+          const T = S | (1 << r);
+          const nc = c + dist[i][r] + learnedStep(S, r) + habit(ord[i], r);
+          if (nc < cost[T * n + r]) {
+            cost[T * n + r] = nc;
+            from[T * n + r] = i;
+          }
+        }
+      }
+    }
+    let bestI = 0;
+    let best = Infinity;
+    for (let i = 0; i < n; i++) {
+      const c = cost[full * n + i] + end(i);
+      if (c < best) {
+        best = c;
+        bestI = i;
+      }
+    }
+    const path: number[] = [];
+    let S = full;
+    let i = bestI;
+    while (i >= 0) {
+      path.unshift(i);
+      const p = from[S * n + i];
+      S &= ~(1 << i);
+      i = p;
+    }
+    return { path, cost: best };
+  };
+
+  if (prev !== null) {
+    const fromPrev = (j: number) => walk(prev, first(j));
+    const cStart = commute(dayFirst ?? prev);
+    const end = (i: number) => {
+      const c = commute(last(i));
+      return cStart === undefined || c === undefined ? 0 : Math.min(cStart, c);
+    };
+    return solve(fromPrev, end).path;
+  }
+  // Päivä ei ole alkanut: joko aloitetaan kadun läheltä tai lopetetaan sen lähelle
+  const startNear = solve((j) => commute(first(j)) ?? 0, () => 0);
+  const endNear = solve(() => 0, (i) => commute(last(i)) ?? 0);
+  return (endNear.cost < startNear.cost ? endNear : startNear).path;
+}
